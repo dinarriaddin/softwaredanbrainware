@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software & Brainware — Sub-CPMK3</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow:  #FFD93D;
+  --yellow2: #F0B429;
+  --cyan:    #4CC9F0;
+  --cyan2:   #0096C7;
+  --pink:    #FF6B9D;
+  --pink2:   #E91E8C;
+  --green:   #6BCB77;
+  --green2:  #3A9E47;
+  --purple:  #C77DFF;
+  --purple2: #9B3FC8;
+  --orange:  #FF9F43;
+  --orange2: #E07B1A;
+  --red:     #FF6B6B;
+  --white:   #FFFDF4;
+  --cream:   #FFF9EC;
+  --bg:      #FFFBEF;
+  --card:    #FFFFFF;
+  --text:    #2B2713;
+  --muted:   #8A8470;
+  --border:  #EDE5C8;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:var(--bg);
+  font-family:'Nunito',sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* floating blobs */
+.blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0;}
+.blob1{width:500px;height:500px;background:radial-gradient(circle,rgba(255,217,61,.18),transparent 70%);top:-120px;left:-120px;}
+.blob2{width:380px;height:380px;background:radial-gradient(circle,rgba(76,201,240,.16),transparent 70%);bottom:-80px;right:-80px;}
+.blob3{width:260px;height:260px;background:radial-gradient(circle,rgba(107,203,119,.14),transparent 70%);top:40%;left:60%;}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
+
+/* ─── HEADER ─── */
+header{padding:32px 0 18px;text-align:center;margin-bottom:22px;}
+.hbadge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--yellow);color:var(--text);
+  border-radius:100px;padding:6px 20px;
+  font-weight:900;font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  margin-bottom:14px;box-shadow:0 3px 0 var(--yellow2);
+}
+h1{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(28px,5.5vw,54px);
+  line-height:1.08;margin-bottom:10px;
+}
+h1 .w1{color:var(--purple2);}
+h1 .w2{color:var(--cyan2);}
+h1 .w3{color:var(--pink2);}
+.hsub{font-size:14px;color:var(--muted);max-width:540px;margin:0 auto 18px;line-height:1.7;}
+.meta-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.chip{background:var(--card);border:2px solid var(--border);border-radius:100px;padding:5px 15px;font-size:12px;font-weight:800;color:var(--muted);}
+.chip span{color:var(--text);}
+
+/* ─── DEV BAR ─── */
+.devbar{
+  background:linear-gradient(90deg,var(--purple),var(--pink));
+  border-radius:18px;padding:13px 22px;
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:26px;
+  box-shadow:0 4px 0 rgba(155,63,200,.3);
+}
+.devav{
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+  border:3px solid rgba(255,255,255,.4);
+}
+.devname{font-weight:900;font-size:14px;color:#fff;}
+.devrole{font-size:11px;color:rgba(255,255,255,.82);font-weight:700;}
+
+/* ─── MIND MAP OVERVIEW ─── */
+.mindmap-wrap{
+  background:var(--card);border:2.5px solid var(--border);
+  border-radius:24px;padding:28px 20px;
+  margin-bottom:26px;box-shadow:0 4px 20px rgba(255,180,0,.1);
+  overflow-x:auto;
+}
+.mm-label{font-weight:900;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;text-align:center;margin-bottom:22px;}
+.mm-center{display:flex;flex-direction:column;align-items:center;}
+.mm-core{
+  background:var(--yellow);border:3px solid var(--yellow2);
+  border-radius:20px;padding:14px 30px;
+  font-family:'Fredoka One',cursive;font-size:18px;color:var(--text);
+  box-shadow:0 4px 0 var(--yellow2);margin-bottom:14px;
+}
+.mm-branches{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+}
+.mm-branch{
+  border-radius:16px;padding:12px 18px;
+  text-align:center;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  border:2.5px solid transparent;min-width:130px;
+}
+.mm-branch:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 8px 20px rgba(0,0,0,.1);}
+.mm-branch.b-so{background:#F3E8FF;border-color:var(--purple2);}
+.mm-branch.b-ap{background:#E0F7FD;border-color:var(--cyan2);}
+.mm-branch.b-br{background:#E8F8EA;border-color:var(--green2);}
+.mm-branch.b-ut{background:#FFF0CC;border-color:var(--yellow2);}
+.mm-bico{font-size:26px;margin-bottom:5px;}
+.mm-blbl{font-family:'Fredoka One',cursive;font-size:14px;}
+.mm-branch.b-so .mm-blbl{color:var(--purple2);}
+.mm-branch.b-ap .mm-blbl{color:var(--cyan2);}
+.mm-branch.b-br .mm-blbl{color:var(--green2);}
+.mm-branch.b-ut .mm-blbl{color:var(--yellow2);}
+.mm-btxt{font-size:10px;color:var(--muted);font-weight:700;margin-top:2px;}
+
+/* ─── TABS ─── */
+.nav{
+  display:flex;gap:5px;
+  background:var(--card);border:2.5px solid var(--border);
+  border-radius:18px;padding:6px;
+  margin-bottom:30px;overflow-x:auto;
+  box-shadow:0 4px 16px rgba(255,180,0,.09);
+}
+.ntab{
+  flex:1;min-width:95px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 10px;border-radius:13px;border:none;
+  background:transparent;color:var(--muted);
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:12.5px;
+  cursor:pointer;transition:all .22s;white-space:nowrap;
+}
+.ntab:hover{background:var(--cream);}
+.ntab.on[data-c="sos"]  {background:var(--purple);color:#fff;box-shadow:0 3px 0 var(--purple2);}
+.ntab.on[data-c="app"]  {background:var(--cyan);color:#fff;box-shadow:0 3px 0 var(--cyan2);}
+.ntab.on[data-c="util"] {background:var(--yellow);color:var(--text);box-shadow:0 3px 0 var(--yellow2);}
+.ntab.on[data-c="brain"]{background:var(--green);color:#fff;box-shadow:0 3px 0 var(--green2);}
+.ntab.on[data-c="disc"] {background:var(--pink);color:#fff;box-shadow:0 3px 0 var(--pink2);}
+.ntab.on[data-c="quiz"] {background:var(--orange);color:#fff;box-shadow:0 3px 0 var(--orange2);}
+
+/* ─── SECTIONS ─── */
+.sec{display:none;animation:boing .38s cubic-bezier(.34,1.56,.64,1) both;}
+.sec.on{display:block;}
+@keyframes boing{from{opacity:0;transform:scale(.95) translateY(12px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+/* section head */
+.shead{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px;}
+.sico{
+  width:56px;height:56px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;flex-shrink:0;border:2.5px solid transparent;
+}
+.si-so{background:#F3E8FF;border-color:var(--purple2);}
+.si-ap{background:#E0F7FD;border-color:var(--cyan2);}
+.si-ut{background:#FFF8CC;border-color:var(--yellow2);}
+.si-br{background:#E8F8EA;border-color:var(--green2);}
+.si-di{background:#FFE8F4;border-color:var(--pink2);}
+.si-qu{background:#FFF0E0;border-color:var(--orange2);}
+
+.stitle{font-family:'Fredoka One',cursive;font-size:clamp(22px,3.5vw,34px);line-height:1.1;margin-bottom:4px;}
+.t-so{color:var(--purple2);}
+.t-ap{color:var(--cyan2);}
+.t-ut{color:var(--yellow2);}
+.t-br{color:var(--green2);}
+.t-di{color:var(--pink2);}
+.t-qu{color:var(--orange2);}
+.sdesc{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* infobox */
+.ibox{
+  border-radius:14px;padding:14px 18px;
+  font-size:13px;line-height:1.75;color:var(--muted);
+  margin-bottom:22px;border:2.5px solid var(--border);
+  background:var(--cream);
+}
+.ibox.iso{border-left:5px solid var(--purple2);}
+.ibox.iap{border-left:5px solid var(--cyan2);}
+.ibox.iut{border-left:5px solid var(--yellow2);}
+.ibox.ibr{border-left:5px solid var(--green2);}
+.ibox strong{color:var(--text);}
+
+/* CARD GRID */
+.cgrid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(246px,1fr));
+  gap:14px;margin-bottom:34px;
+}
+.ccard{
+  background:var(--card);border:2.5px solid var(--border);
+  border-radius:20px;padding:18px;cursor:pointer;
+  transition:all .22s;position:relative;overflow:hidden;
+}
+.ccard:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.1);border-color:var(--acc,var(--border));}
+.ccard.exp{border-color:var(--acc,var(--border));}
+
+.ccard[data-c="sos"]  {--acc:var(--purple2);}
+.ccard[data-c="app"]  {--acc:var(--cyan2);}
+.ccard[data-c="util"] {--acc:var(--yellow2);}
+.ccard[data-c="brain"]{--acc:var(--green2);}
+
+.cemoji{font-size:34px;margin-bottom:10px;display:block;}
+.cname{font-weight:900;font-size:15px;margin-bottom:4px;}
+.cbrief{color:var(--muted);font-size:12.5px;line-height:1.5;}
+.cdetail{
+  display:none;margin-top:13px;padding-top:13px;
+  border-top:2px dashed var(--border);
+  animation:fadeIn .25s ease both;
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.ccard.exp .cdetail{display:block;}
+.cdetail p{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:10px;}
+.flbl{font-weight:900;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.flist{list-style:none;display:flex;flex-direction:column;gap:5px;}
+.flist li{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);line-height:1.5;}
+.flist li::before{content:'✦';flex-shrink:0;font-size:10px;color:var(--acc,#aaa);}
+
+/* example badge */
+.ex-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  border-radius:100px;padding:3px 10px;
+  font-size:10px;font-weight:900;margin-bottom:8px;
+  border:1.5px solid;
+}
+.ex-so{background:#F3E8FF;border-color:var(--purple);color:var(--purple2);}
+.ex-ap{background:#E0F7FD;border-color:var(--cyan);color:var(--cyan2);}
+.ex-ut{background:#FFF8CC;border-color:var(--yellow2);color:var(--text);}
+.ex-br{background:#E8F8EA;border-color:var(--green);color:var(--green2);}
+
+/* ─── COMPARE TABLE ─── */
+.compare-wrap{
+  background:var(--card);border:2.5px solid var(--border);
+  border-radius:20px;overflow:hidden;
+  margin-bottom:30px;box-shadow:0 4px 16px rgba(0,0,0,.06);
+}
+.compare-title{
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  padding:14px 20px;
+  font-family:'Fredoka One',cursive;font-size:16px;color:#fff;
+}
+table{width:100%;border-collapse:collapse;}
+th{
+  background:var(--cream);padding:12px 16px;
+  font-size:12px;font-weight:900;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.06em;
+  text-align:left;border-bottom:2px solid var(--border);
+}
+td{
+  padding:11px 16px;font-size:13px;color:var(--text);
+  border-bottom:1.5px solid var(--border);
+  vertical-align:top;line-height:1.55;
+}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--cream);}
+.td-cat{font-weight:900;}
+.td-so{color:var(--purple2);}
+.td-ap{color:var(--cyan2);}
+.td-ut{color:var(--yellow2);}
+.td-br{color:var(--green2);}
+
+/* ─── SMALL GROUP DISCUSSION ─── */
+.disc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:30px;}
+.disc-card{
+  background:var(--card);border:2.5px solid var(--border);
+  border-radius:20px;padding:20px;
+  box-shadow:0 4px 14px rgba(0,0,0,.05);
+}
+.disc-num{
+  width:32px;height:32px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fredoka One',cursive;font-size:15px;
+  margin-bottom:10px;
+}
+.dn-1{background:#F3E8FF;color:var(--purple2);}
+.dn-2{background:#E0F7FD;color:var(--cyan2);}
+.dn-3{background:#E8F8EA;color:var(--green2);}
+.disc-title{font-weight:900;font-size:14px;margin-bottom:8px;}
+.disc-body{font-size:12.5px;color:var(--muted);line-height:1.65;}
+.disc-body li{margin-left:16px;margin-bottom:3px;}
+
+.tips-box{
+  background:linear-gradient(135deg,#FFF0F7,#F3E8FF);
+  border:2.5px solid var(--pink);border-radius:16px;
+  padding:16px 20px;margin-bottom:24px;
+}
+.tips-title{font-family:'Fredoka One',cursive;font-size:15px;color:var(--pink2);margin-bottom:10px;}
+.tips-list{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.tips-list li{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;line-height:1.5;}
+.tips-list li::before{content:'💡';flex-shrink:0;}
+
+/* ─── QUIZ ─── */
+.quiz-start{
+  background:var(--card);border:2.5px solid var(--border);
+  border-radius:24px;padding:36px 28px;text-align:center;
+  box-shadow:0 8px 32px rgba(255,180,0,.13);max-width:500px;margin:0 auto;
+}
+.qs-emoji{font-size:60px;margin-bottom:16px;}
+.qs-title{font-family:'Fredoka One',cursive;font-size:28px;color:var(--orange2);margin-bottom:8px;}
+.qs-desc{color:var(--muted);font-size:13.5px;margin-bottom:22px;line-height:1.65;}
+.ninput{
+  width:100%;padding:14px 18px;
+  border:2.5px solid var(--border);border-radius:14px;
+  font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;
+  background:var(--cream);color:var(--text);
+  margin-bottom:14px;outline:none;transition:border .2s;
+}
+.ninput:focus{border-color:var(--orange);}
+.qrules{background:var(--cream);border-radius:12px;padding:12px 16px;text-align:left;margin-bottom:20px;border:2px solid var(--border);}
+.qrules li{font-size:12px;color:var(--muted);margin-bottom:4px;margin-left:16px;font-weight:700;}
+
+/* quiz game */
+.qprow{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:10px;}
+.qptxt{font-weight:900;font-size:12px;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tbox{
+  display:flex;align-items:center;gap:6px;
+  background:var(--cream);border:2px solid var(--border);
+  border-radius:10px;padding:6px 12px;
+  font-family:'Fredoka One',cursive;font-size:16px;
+  flex-shrink:0;transition:all .2s;
+}
+.tbox.warn{background:#FFE8E8;border-color:#FFB3B3;color:#c00;}
+.tbox.warn .tico{animation:wiggle .35s infinite;}
+@keyframes wiggle{0%,100%{transform:rotate(0);}30%{transform:rotate(-12deg);}70%{transform:rotate(12deg);}}
+.tico{font-size:14px;}
+
+.qbar-bg{background:var(--border);border-radius:100px;height:9px;overflow:hidden;margin-bottom:24px;}
+.qbar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--orange),var(--pink));transition:width .4s ease;}
+
+.hots-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#FFE8F4;border:1.5px solid var(--pink);
+  border-radius:100px;padding:4px 12px;
+  font-size:10.5px;font-weight:900;color:var(--pink2);
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;
+}
+
+.qnum-lbl{font-weight:900;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.qtxt{font-family:'Fredoka One',cursive;font-size:clamp(15px,2.8vw,21px);line-height:1.32;margin-bottom:22px;color:var(--text);}
+
+.qopts{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.qopt{
+  background:var(--card);border:2.5px solid var(--border);
+  border-radius:14px;padding:14px 16px;
+  cursor:pointer;transition:all .2s;
+  font-family:'Nunito',sans-serif;font-size:13.5px;font-weight:700;
+  display:flex;align-items:flex-start;gap:12px;text-align:left;color:var(--text);
+}
+.qopt:hover:not(:disabled){border-color:var(--orange);background:#FFF5EC;transform:translateX(4px);}
+.qopt:disabled{cursor:default;}
+.qopt.correct{background:#E8F8EA!important;border-color:var(--green2)!important;color:var(--green2)!important;}
+.qopt.wrong{background:#FFE8F4!important;border-color:var(--pink2)!important;color:var(--pink2)!important;}
+.oltr{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--cream);border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:12px;flex-shrink:0;transition:all .2s;
+}
+.qopt.correct .oltr{background:var(--green2);border-color:var(--green2);color:#fff;}
+.qopt.wrong .oltr{background:var(--pink2);border-color:var(--pink2);color:#fff;}
+
+.qfb{
+  background:var(--cream);border:2px solid var(--border);
+  border-radius:14px;padding:14px 18px;
+  font-size:13px;line-height:1.7;color:var(--muted);
+  margin-bottom:16px;display:none;
+}
+.qfb.show{display:block;}
+.qfb strong{color:var(--text);}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 26px;border-radius:14px;border:none;
+  cursor:pointer;font-family:'Nunito',sans-serif;
+  font-size:14px;font-weight:900;transition:all .2s;
+}
+.b-or{background:var(--orange);color:#fff;box-shadow:0 4px 0 var(--orange2);}
+.b-or:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--orange2);}
+.b-or:active{transform:translateY(1px);box-shadow:0 2px 0 var(--orange2);}
+.b-pu{background:var(--purple);color:#fff;box-shadow:0 4px 0 var(--purple2);}
+.b-pu:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--purple2);}
+.b-gh{background:var(--cream);color:var(--text);border:2.5px solid var(--border);}
+.b-gh:hover{border-color:var(--orange);}
+
+/* score */
+.score-screen{
+  text-align:center;padding:40px 24px;
+  background:var(--card);border:2.5px solid var(--border);
+  border-radius:24px;box-shadow:0 8px 32px rgba(0,0,0,.08);
+}
+.sc-name{font-weight:900;font-size:15px;color:var(--muted);margin-bottom:4px;}
+.sc-big{
+  font-family:'Fredoka One',cursive;font-size:76px;
+  background:linear-gradient(135deg,var(--orange),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1;margin-bottom:4px;
+}
+.sc-sub{color:var(--muted);font-size:14px;margin-bottom:16px;}
+.sc-msg{font-family:'Fredoka One',cursive;font-size:22px;color:var(--text);margin-bottom:26px;}
+.sc-details{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px;}
+.scd{background:var(--cream);border:2px solid var(--border);border-radius:12px;padding:10px 18px;font-size:13px;font-weight:700;color:var(--muted);}
+.scd span{display:block;font-family:'Fredoka One',cursive;font-size:22px;color:var(--text);line-height:1;}
+.confetti-r{font-size:24px;margin-bottom:14px;letter-spacing:5px;}
+
+/* footer */
+footer{
+  text-align:center;padding:32px 0 20px;
+  border-top:2.5px dashed var(--border);
+  margin-top:50px;font-size:12px;color:var(--muted);line-height:2;font-weight:700;
+}
+footer .fn{font-family:'Fredoka One',cursive;font-size:16px;color:var(--purple2);display:block;margin-bottom:2px;}
+
+@media(max-width:580px){
+  .mm-branches{gap:8px;}
+  .mm-branch{min-width:110px;padding:10px 12px;}
+  .ntab{font-size:11px;padding:9px 7px;gap:3px;min-width:82px;}
+  .cgrid{grid-template-columns:1fr;}
+  table{font-size:12px;}
+  th,td{padding:9px 10px;}
+}
+</style>
+</head>
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<div class="wrap">
+
+<!-- HEADER -->
+<header>
+  <div class="hbadge">⭐ Sub-CPMK3 · Pengantar Komputer</div>
+  <h1><span class="w1">Software</span> &<br><span class="w2">Brainware</span> <span class="w3">Komputer</span></h1>
+  <p class="hsub">Pelajari sistem operasi, aplikasi, software utilitas, dan peran brainware secara interaktif — lengkap dengan diskusi kelompok dan kuis evaluasi HOTS.</p>
+  <div class="meta-chips">
+    <div class="chip">Metode: <span>Small Group Discussion</span></div>
+    <div class="chip">Waktu: <span>2 × 50 menit</span></div>
+    <div class="chip">Kegiatan: <span>Diskusi Kelas</span></div>
+  </div>
+</header>
+
+<!-- DEV BAR -->
+<div class="devbar">
+  <div class="devav">👨‍🏫</div>
+  <div style="flex:1;">
+    <div class="devname">Dinar Riaddin, M.Pd</div>
+    <div class="devrole">Dosen Pendidikan Matematika · UIN A.M. Sangadji Ambon</div>
+  </div>
+  <div style="font-size:24px;flex-shrink:0;">🎓</div>
+</div>
+
+<!-- MIND MAP -->
+<div class="mindmap-wrap">
+  <div class="mm-label">// Peta Konsep — Software & Brainware</div>
+  <div class="mm-center">
+    <div class="mm-core">💻 Perangkat Lunak (Software) & Brainware</div>
+    <div class="mm-branches">
+      <div class="mm-branch b-so" onclick="go('sos')">
+        <div class="mm-bico">🖥️</div>
+        <div class="mm-blbl">Sistem Operasi</div>
+        <div class="mm-btxt">Windows, Linux, macOS…</div>
+      </div>
+      <div class="mm-branch b-ap" onclick="go('app')">
+        <div class="mm-bico">📱</div>
+        <div class="mm-blbl">Software Aplikasi</div>
+        <div class="mm-btxt">Word, Chrome, Photoshop…</div>
+      </div>
+      <div class="mm-branch b-ut" onclick="go('util')">
+        <div class="mm-bico">🔧</div>
+        <div class="mm-blbl">Software Utilitas</div>
+        <div class="mm-btxt">Antivirus, Backup, Zip…</div>
+      </div>
+      <div class="mm-branch b-br" onclick="go('brain')">
+        <div class="mm-bico">🧑‍💻</div>
+        <div class="mm-blbl">Brainware</div>
+        <div class="mm-btxt">User, Programmer, Analyst…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav">
+  <button class="ntab on" data-c="sos"  onclick="go('sos')">🖥️ Sistem OS</button>
+  <button class="ntab"    data-c="app"  onclick="go('app')">📱 Aplikasi</button>
+  <button class="ntab"    data-c="util" onclick="go('util')">🔧 Utilitas</button>
+  <button class="ntab"    data-c="brain"onclick="go('brain')">🧑‍💻 Brainware</button>
+  <button class="ntab"    data-c="disc" onclick="go('disc')">💬 Diskusi</button>
+  <button class="ntab"    data-c="quiz" onclick="go('quiz')">📝 Kuis HOTS</button>
+</div>
+
+<!-- ═══ SECTION: SISTEM OPERASI ═══ -->
+<div id="sec-sos" class="sec on">
+  <div class="shead">
+    <div class="sico si-so">🖥️</div>
+    <div>
+      <div class="stitle t-so">Sistem Operasi (OS)</div>
+      <div class="sdesc">Software inti yang mengelola seluruh sumber daya hardware dan menyediakan antarmuka antara pengguna dengan perangkat komputer.</div>
+    </div>
+  </div>
+  <div class="ibox iso">
+    <strong>Definisi:</strong> Sistem Operasi (Operating System) adalah perangkat lunak sistem yang bertindak sebagai <em>manajer sumber daya</em> — mengelola CPU, memori, storage, dan perangkat I/O. Tanpa OS, hardware tidak dapat digunakan oleh pengguna secara langsung.
+  </div>
+  <div class="cgrid" id="grid-sos"></div>
+
+  <div class="compare-wrap">
+    <div class="compare-title">⚖️ Perbandingan Sistem Operasi Populer</div>
+    <div style="overflow-x:auto;">
+    <table>
+      <tr><th>OS</th><th>Dikembangkan</th><th>Keunggulan</th><th>Kekurangan</th><th>Penggunaan Umum</th></tr>
+      <tr>
+        <td class="td-cat td-so">🪟 Windows</td>
+        <td>Microsoft</td>
+        <td>Familiar, banyak software kompatibel</td>
+        <td>Rentan virus, berbayar</td>
+        <td>PC kantor, gaming, pendidikan</td>
+      </tr>
+      <tr>
+        <td class="td-cat td-ap">🐧 Linux</td>
+        <td>Komunitas (Linus Torvalds)</td>
+        <td>Gratis, open source, stabil, aman</td>
+        <td>Kurva belajar lebih tinggi</td>
+        <td>Server, developer, riset</td>
+      </tr>
+      <tr>
+        <td class="td-cat td-br">🍎 macOS</td>
+        <td>Apple Inc.</td>
+        <td>Antarmuka elegan, ekosistem Apple</td>
+        <td>Mahal, hanya untuk Mac</td>
+        <td>Desain, multimedia, developer</td>
+      </tr>
+      <tr>
+        <td class="td-cat td-ut">📱 Android</td>
+        <td>Google (berbasis Linux)</td>
+        <td>Open source, banyak perangkat</td>
+        <td>Fragmentasi versi</td>
+        <td>Smartphone, tablet</td>
+      </tr>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION: SOFTWARE APLIKASI ═══ -->
+<div id="sec-app" class="sec">
+  <div class="shead">
+    <div class="sico si-ap">📱</div>
+    <div>
+      <div class="stitle t-ap">Software Aplikasi</div>
+      <div class="sdesc">Program yang dirancang untuk membantu pengguna menyelesaikan tugas tertentu, mulai dari pengolah kata hingga desain grafis.</div>
+    </div>
+  </div>
+  <div class="ibox iap">
+    <strong>Definisi:</strong> Software aplikasi adalah perangkat lunak yang dijalankan di atas sistem operasi untuk memenuhi kebutuhan spesifik pengguna — seperti membuat dokumen, browsing internet, mengedit video, atau bermain game.
+  </div>
+  <div class="cgrid" id="grid-app"></div>
+</div>
+
+<!-- ═══ SECTION: SOFTWARE UTILITAS ═══ -->
+<div id="sec-util" class="sec">
+  <div class="shead">
+    <div class="sico si-ut">🔧</div>
+    <div>
+      <div class="stitle t-ut">Software Utilitas</div>
+      <div class="sdesc">Perangkat lunak pendukung yang membantu memelihara, mengoptimalkan, dan melindungi sistem komputer.</div>
+    </div>
+  </div>
+  <div class="ibox iut">
+    <strong>Definisi:</strong> Software utilitas adalah program bantu yang bekerja di "belakang layar" untuk menjaga kesehatan sistem — meliputi keamanan, pemeliharaan, dan optimasi performa komputer.
+  </div>
+  <div class="cgrid" id="grid-util"></div>
+</div>
+
+<!-- ═══ SECTION: BRAINWARE ═══ -->
+<div id="sec-brain" class="sec">
+  <div class="shead">
+    <div class="sico si-br">🧑‍💻</div>
+    <div>
+      <div class="stitle t-br">Brainware</div>
+      <div class="sdesc">Sumber daya manusia (SDM) yang mengoperasikan, mengelola, mengembangkan, dan memelihara sistem komputer.</div>
+    </div>
+  </div>
+  <div class="ibox ibr">
+    <strong>Definisi:</strong> Brainware adalah komponen manusia dalam sistem komputer. Tanpa brainware, hardware dan software tidak dapat berfungsi. Brainware mencakup semua pihak yang berinteraksi dengan sistem komputer — dari pengguna akhir hingga pengembang sistem.
+  </div>
+  <div class="cgrid" id="grid-brain"></div>
+
+  <div class="compare-wrap" style="margin-top:10px;">
+    <div class="compare-title">👥 Hierarki & Hubungan Brainware</div>
+    <div style="overflow-x:auto;">
+    <table>
+      <tr><th>Peran</th><th>Tanggung Jawab</th><th>Keahlian Utama</th><th>Contoh Profesi</th></tr>
+      <tr>
+        <td class="td-cat td-so">System Analyst</td>
+        <td>Merancang arsitektur sistem informasi</td>
+        <td>Analisis kebutuhan, pemodelan sistem</td>
+        <td>System Analyst, Solution Architect</td>
+      </tr>
+      <tr>
+        <td class="td-cat td-ap">Programmer</td>
+        <td>Menulis dan menguji kode program</td>
+        <td>Bahasa pemrograman, debugging</td>
+        <td>Web Dev, Mobile Dev, Backend Dev</td>
+      </tr>
+      <tr>
+        <td class="td-cat td-ut">Operator</td>
+        <td>Menjalankan dan memantau sistem</td>
+        <td>Mengoperasikan software aplikasi</td>
+        <td>Admin TI, Data Entry Operator</td>
+      </tr>
+      <tr>
+        <td class="td-cat td-br">End User</td>
+        <td>Menggunakan sistem untuk kebutuhan sehari-hari</td>
+        <td>Literasi digital dasar</td>
+        <td>Pelajar, pegawai, masyarakat umum</td>
+      </tr>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION: DISKUSI ═══ -->
+<div id="sec-disc" class="sec">
+  <div class="shead">
+    <div class="sico si-di">💬</div>
+    <div>
+      <div class="stitle t-di">Small Group Discussion</div>
+      <div class="sdesc">Panduan diskusi kelompok kecil untuk mengklasifikasikan software dan menganalisis peran brainware dalam kehidupan nyata.</div>
+    </div>
+  </div>
+
+  <div class="tips-box">
+    <div class="tips-title">💡 Panduan Diskusi Efektif (2×50 menit)</div>
+    <ul class="tips-list">
+      <li>Bagi kelas menjadi 4–5 kelompok (masing-masing 4–5 mahasiswa)</li>
+      <li>Setiap kelompok mendapat topik diskusi berbeda (lihat kartu di bawah)</li>
+      <li>Durasi diskusi kelompok: 30 menit — presentasi: 10 menit/kelompok</li>
+      <li>Gunakan pertanyaan pemantik untuk memancing argumen kritis</li>
+      <li>Dokumentasikan hasil diskusi dalam bentuk mind map atau tabel</li>
+    </ul>
+  </div>
+
+  <div class="disc-cards">
+    <div class="disc-card">
+      <div class="disc-num dn-1">1</div>
+      <div class="disc-title" style="color:var(--purple2);">Klasifikasi Software di Kehidupan Nyata</div>
+      <div class="disc-body">
+        <p><strong>Pertanyaan Pemantik:</strong></p>
+        <ul>
+          <li>Aplikasi apa saja yang ada di HP Anda? Termasuk kategori apa?</li>
+          <li>Mengapa WhatsApp disebut software aplikasi, bukan sistem operasi?</li>
+          <li>Bisakah sebuah software termasuk lebih dari satu kategori?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="disc-card">
+      <div class="disc-num dn-2">2</div>
+      <div class="disc-title" style="color:var(--cyan2);">OS Open Source vs Berbayar</div>
+      <div class="disc-body">
+        <p><strong>Pertanyaan Pemantik:</strong></p>
+        <ul>
+          <li>Apa keuntungan menggunakan Linux dibanding Windows?</li>
+          <li>Mengapa sekolah/kampus masih banyak menggunakan Windows?</li>
+          <li>Apakah open source selalu lebih baik? Berikan alasan!</li>
+        </ul>
+      </div>
+    </div>
+    <div class="disc-card">
+      <div class="disc-num dn-3">3</div>
+      <div class="disc-title" style="color:var(--green2);">Peran Brainware di Era Digital</div>
+      <div class="disc-body">
+        <p><strong>Pertanyaan Pemantik:</strong></p>
+        <ul>
+          <li>Apakah semua pengguna komputer bisa disebut brainware? Mengapa?</li>
+          <li>Skill apa yang wajib dimiliki programmer masa kini?</li>
+          <li>Bagaimana AI memengaruhi peran brainware ke depan?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="disc-card">
+      <div class="disc-num dn-1">4</div>
+      <div class="disc-title" style="color:var(--purple2);">Software Gratis vs Berbayar vs Open Source</div>
+      <div class="disc-body">
+        <p><strong>Pertanyaan Pemantik:</strong></p>
+        <ul>
+          <li>Apa perbedaan freeware, shareware, dan open source?</li>
+          <li>Apakah aman menggunakan software bajakan? Dampaknya apa?</li>
+          <li>Sebutkan contoh software open source populer!</li>
+        </ul>
+      </div>
+    </div>
+    <div class="disc-card">
+      <div class="disc-num dn-2">5</div>
+      <div class="disc-title" style="color:var(--cyan2);">Literasi Digital & Keamanan Software</div>
+      <div class="disc-body">
+        <p><strong>Pertanyaan Pemantik:</strong></p>
+        <ul>
+          <li>Mengapa penting selalu memperbarui (update) software?</li>
+          <li>Apa bahaya mengunduh software dari sumber tidak resmi?</li>
+          <li>Bagaimana ciri-ciri software berbahaya (malware)?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="compare-wrap">
+    <div class="compare-title">📊 Ringkasan Klasifikasi Software</div>
+    <div style="overflow-x:auto;">
+    <table>
+      <tr><th>Kategori</th><th>Fungsi</th><th>Contoh</th><th>Lisensi Umum</th></tr>
+      <tr>
+        <td class="td-cat td-so">Sistem Operasi</td>
+        <td>Mengelola hardware & menyediakan platform</td>
+        <td>Windows 11, Ubuntu, macOS, Android</td>
+        <td>Proprietary / Open Source</td>
+      </tr>
+      <tr>
+        <td class="td-cat td-ap">Aplikasi Produktivitas</td>
+        <td>Pengolah dokumen, data, presentasi</td>
+        <td>MS Office, LibreOffice, Google Docs</td>
+        <td>Proprietary / Freeware</td>
+      </tr>
+      <tr>
+        <td class="td-cat td-ap">Aplikasi Komunikasi</td>
+        <td>Pesan, video call, email</td>
+        <td>WhatsApp, Zoom, Gmail, Telegram</td>
+        <td>Freeware / Freemium</td>
+      </tr>
+      <tr>
+        <td class="td-cat td-ap">Aplikasi Kreatif</td>
+        <td>Desain, edit foto/video, animasi</td>
+        <td>Photoshop, GIMP, Canva, DaVinci</td>
+        <td>Proprietary / Freeware</td>
+      </tr>
+      <tr>
+        <td class="td-cat td-ut">Utilitas Keamanan</td>
+        <td>Melindungi dari malware & ancaman</td>
+        <td>Avast, Windows Defender, Malwarebytes</td>
+        <td>Freeware / Berbayar</td>
+      </tr>
+      <tr>
+        <td class="td-cat td-ut">Utilitas Sistem</td>
+        <td>Optimasi & pemeliharaan sistem</td>
+        <td>CCleaner, WinRAR, Rufus, GPU-Z</td>
+        <td>Freeware / Shareware</td>
+      </tr>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION: QUIZ ═══ -->
+<div id="sec-quiz" class="sec">
+  <div class="shead">
+    <div class="sico si-qu">📝</div>
+    <div>
+      <div class="stitle t-qu">Kuis Evaluasi HOTS</div>
+      <div class="sdesc">10 soal pilihan ganda tingkat HOTS (C4–C6 Bloom's Taxonomy) tentang Software & Brainware. Timer 15 menit.</div>
+    </div>
+  </div>
+  <div id="quizArea"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <span class="fn">Dinar Riaddin, M.Pd</span>
+  Dosen Pendidikan Matematika · UIN A.M. Sangadji Ambon<br>
+  Multimedia Interaktif · Sub-CPMK3 Pengantar Komputer · 2025
+</footer>
+
+<script>
+// ══════════════════════════
+// DATA KARTU
+// ══════════════════════════
+const cardData = {
+  sos:[
+    {e:'🪟',n:'Windows',b:'Sistem operasi paling banyak digunakan di PC/laptop dunia.',
+     d:'Windows dikembangkan oleh Microsoft dan saat ini hadir dalam versi Windows 11. Menawarkan antarmuka GUI yang familiar dengan ekosistem software yang sangat luas.',
+     f:['Mengelola hardware (CPU, RAM, storage)','Menyediakan antarmuka pengguna grafis (GUI)','Manajemen file lewat File Explorer','Kompatibilitas luas dengan software pihak ketiga']},
+    {e:'🐧',n:'Linux',b:'Kernel open source yang menjadi dasar ratusan distribusi OS.',
+     d:'Linux adalah kernel open source yang dikombinasikan dengan software GNU membentuk OS. Tersedia dalam banyak distro: Ubuntu, Debian, Fedora, Arch Linux, dll.',
+     f:['Gratis dan open source (bisa dimodifikasi)','Sangat stabil untuk server & workstation','Keamanan tinggi dan minim virus','Populer di server, cloud, dan perangkat IoT']},
+    {e:'🍎',n:'macOS',b:'Sistem operasi eksklusif untuk perangkat Apple Mac.',
+     d:'macOS dikembangkan oleh Apple Inc. berbasis Unix. Dikenal dengan antarmuka yang elegan (Aqua UI), performa tinggi untuk konten kreatif, dan integrasi ekosistem Apple.',
+     f:['Integrasi sempurna dengan hardware Apple','Antarmuka elegan dan intuitif','Basis Unix — stabil dan aman','Dioptimalkan untuk desain dan multimedia']},
+    {e:'📱',n:'Android',b:'OS mobile open source paling populer di dunia.',
+     d:'Android dikembangkan oleh Google berbasis kernel Linux. Mendukung jutaan aplikasi via Google Play Store dan digunakan di miliaran perangkat mobile.',
+     f:['Open source berbasis Linux','Jutaan aplikasi di Google Play Store','Customizable launcher dan antarmuka','Mendukung multitasking di mobile']},
+    {e:'🔵',n:'iOS / iPadOS',b:'Sistem operasi mobile eksklusif Apple untuk iPhone dan iPad.',
+     d:'iOS dikembangkan oleh Apple untuk iPhone; iPadOS untuk iPad. Dikenal sangat mulus, aman, dan terintegrasi rapat dengan ekosistem Apple.',
+     f:['Optimasi hardware-software Apple','Keamanan privasi tinggi','App Store dengan kurasi ketat','Pembaruan OS konsisten jangka panjang']},
+  ],
+  app:[
+    {e:'📝',n:'Pengolah Kata',b:'Membuat, mengedit, dan memformat dokumen teks.',
+     d:'Software pengolah kata memungkinkan pengguna membuat dokumen profesional dengan format teks, gambar, tabel, dan lainnya. Contoh: Microsoft Word, LibreOffice Writer, Google Docs.',
+     f:['Membuat laporan, surat, dan skripsi','Format teks: bold, italic, heading','Pengecekan ejaan dan tata bahasa','Ekspor ke PDF dan format lain']},
+    {e:'📊',n:'Pengolah Angka (Spreadsheet)',b:'Kalkulasi data numerik, grafik, dan analisis.',
+     d:'Software spreadsheet untuk mengelola data numerik dalam format baris-kolom. Dilengkapi formula, fungsi statistik, dan visualisasi grafik. Contoh: Microsoft Excel, Google Sheets.',
+     f:['Kalkulasi dengan formula dan fungsi','Visualisasi data dalam grafik','Analisis data dan pivot table','Manajemen database sederhana']},
+    {e:'🌐',n:'Browser Web',b:'Menjelajah dan mengakses konten internet.',
+     d:'Browser menerjemahkan kode HTML/CSS/JS menjadi halaman web yang dapat dilihat pengguna. Contoh: Google Chrome, Mozilla Firefox, Microsoft Edge, Safari.',
+     f:['Akses website dan web application','Mendukung ekstensi dan add-on','Manajemen bookmark dan riwayat','Sinkronisasi data lintas perangkat']},
+    {e:'🎨',n:'Desain Grafis',b:'Membuat dan mengedit gambar, ilustrasi, dan layout.',
+     d:'Software desain grafis untuk membuat konten visual profesional. Kategori: raster (Photoshop, GIMP) dan vektor (Illustrator, Inkscape). Canva untuk desain berbasis web.',
+     f:['Editing foto dan manipulasi gambar','Desain logo dan ilustrasi vektor','Layout poster, banner, dan brosur','Animasi dan motion graphic']},
+    {e:'🎬',n:'Editor Video',b:'Mengedit, memotong, dan memproduksi konten video.',
+     d:'Software edit video untuk memotong klip, menambahkan efek, transisi, subtitle, dan musik. Contoh: Adobe Premiere Pro, DaVinci Resolve, Filmora, CapCut.',
+     f:['Pemotongan dan penyusunan klip video','Penambahan efek visual dan transisi','Color grading dan koreksi warna','Ekspor video ke berbagai format']},
+    {e:'💬',n:'Komunikasi & Kolaborasi',b:'Pesan instan, video call, dan kerja tim.',
+     d:'Platform komunikasi digital untuk bertukar pesan, melakukan video conference, dan berkolaborasi. Contoh: WhatsApp, Zoom, Microsoft Teams, Slack, Google Meet.',
+     f:['Pesan teks, suara, dan video real-time','Berbagi file dan dokumen','Ruang diskusi kelompok (channel)','Integrasi kalender dan tugas']},
+  ],
+  util:[
+    {e:'🛡️',n:'Antivirus / Antimalware',b:'Melindungi sistem dari virus, spyware, dan ransomware.',
+     d:'Software keamanan yang mendeteksi, mencegah, dan menghapus malware. Bekerja secara real-time dan terjadwal. Contoh: Windows Defender, Avast, Kaspersky, Malwarebytes.',
+     f:['Deteksi virus, trojan, dan ransomware','Pemindaian real-time file masuk','Karantina dan penghapusan ancaman','Update definisi virus otomatis']},
+    {e:'📦',n:'Kompresi File (Archiver)',b:'Mengompres dan mengarsip file untuk menghemat ruang.',
+     d:'Software untuk mengurangi ukuran file atau menggabungkan banyak file menjadi satu arsip. Contoh: WinRAR, 7-Zip, WinZip. Format: .zip, .rar, .7z.',
+     f:['Kompres file untuk hemat storage','Arsip dan paket file majemuk','Enkripsi arsip dengan password','Ekstrak file dari berbagai format']},
+    {e:'🧹',n:'Pembersih Sistem',b:'Membersihkan file sampah dan mengoptimalkan OS.',
+     d:'Software untuk membersihkan file sementara, cache, entri registry tidak valid, dan duplikat file yang memperlambat sistem. Contoh: CCleaner, BleachBit.',
+     f:['Hapus file temp dan cache sistem','Bersihkan registry Windows bermasalah','Manajemen program startup','Monitoring ruang disk dan memori']},
+    {e:'💾',n:'Backup & Recovery',b:'Mencadangkan dan memulihkan data penting.',
+     d:'Software untuk membuat salinan data secara terjadwal dan memulihkannya saat terjadi kerusakan atau kehilangan. Contoh: Macrium Reflect, Acronis, Windows Backup.',
+     f:['Jadwal backup otomatis harian/mingguan','Clone disk dan partisi','Pemulihan data dari file yang rusak','Cloud backup terintegrasi']},
+    {e:'⚡',n:'Optimasi Performa',b:'Meningkatkan kecepatan dan responsivitas sistem.',
+     d:'Software untuk memonitor dan meningkatkan performa CPU, RAM, dan storage. Termasuk defragmenter HDD, RAM optimizer, dan profiler suhu komponen.',
+     f:['Monitor penggunaan CPU & RAM real-time','Defragmentasi HDD untuk performa baca','Manajemen proses latar belakang','Notifikasi suhu komponen abnormal']},
+  ],
+  brain:[
+    {e:'🧠',n:'System Analyst',b:'Merancang dan menganalisis kebutuhan sistem informasi.',
+     d:'System Analyst bertanggung jawab menganalisis kebutuhan bisnis, merancang arsitektur sistem, dan menjembatani gap antara pengguna bisnis dengan tim teknis pengembang.',
+     f:['Analisis kebutuhan fungsional sistem','Perancangan diagram alur data (DFD, ERD)','Dokumentasi spesifikasi sistem','Koordinasi antara klien dan developer']},
+    {e:'💻',n:'Programmer / Developer',b:'Menulis kode untuk membangun aplikasi dan sistem.',
+     d:'Programmer atau developer adalah orang yang menulis, menguji, dan memelihara kode program. Spesialisasi: Frontend, Backend, Mobile, Fullstack, DevOps, Data Engineer.',
+     f:['Menulis kode dalam bahasa pemrograman','Debugging dan unit testing kode','Implementasi algoritma dan struktur data','Review kode dan version control (Git)']},
+    {e:'🗄️',n:'Database Administrator (DBA)',b:'Mengelola dan mengamankan basis data organisasi.',
+     d:'DBA bertanggung jawab atas perancangan, pemeliharaan, optimasi, dan keamanan database. Memastikan data tersedia, akurat, dan terlindungi dari akses tidak sah.',
+     f:['Perancangan skema database','Optimasi query dan index','Backup dan recovery database','Manajemen hak akses user']},
+    {e:'🛠️',n:'Network Administrator',b:'Mengelola infrastruktur jaringan komputer organisasi.',
+     d:'Network Admin bertanggung jawab atas instalasi, konfigurasi, pemantauan, dan pemeliharaan jaringan komputer termasuk router, switch, firewall, dan server.',
+     f:['Konfigurasi router, switch, firewall','Monitoring trafik jaringan real-time','Troubleshooting koneksi dan bandwidth','Keamanan jaringan dari serangan eksternal']},
+    {e:'👤',n:'End User (Pengguna Akhir)',b:'Pengguna yang mengoperasikan komputer untuk kebutuhan sehari-hari.',
+     d:'End user adalah individu yang menggunakan komputer dan software untuk menyelesaikan tugas — menulis dokumen, browsing internet, berkomunikasi, atau mengolah data.',
+     f:['Mengoperasikan software aplikasi','Input data dan mengakses informasi','Berinteraksi dengan antarmuka sistem','Melaporkan bug/masalah kepada admin']},
+    {e:'🎓',n:'IT Trainer / Edukator',b:'Mengajarkan penggunaan teknologi kepada orang lain.',
+     d:'IT Trainer dan edukator TI bertugas menyampaikan ilmu teknologi kepada pengguna baru, siswa, atau karyawan agar dapat memanfaatkan komputer dan software secara efektif.',
+     f:['Merancang materi pelatihan TI','Demonstrasi penggunaan software','Evaluasi kompetensi digital peserta','Pengembangan multimedia pembelajaran']},
+  ],
+};
+
+// ══════════════════════════
+// RENDER CARDS
+// ══════════════════════════
+const catMap={sos:'so',app:'ap',util:'ut',brain:'br'};
+function renderCards(cat){
+  const g=document.getElementById('grid-'+cat);
+  if(!g) return;
+  g.innerHTML=cardData[cat].map(d=>`
+    <div class="ccard" data-c="${cat}" onclick="this.classList.toggle('exp')">
+      <div class="ex-badge ex-${catMap[cat]}">${badgeLabel(cat)}</div>
+      <span class="cemoji">${d.e}</span>
+      <div class="cname">${d.n}</div>
+      <div class="cbrief">${d.b}</div>
+      <div class="cdetail">
+        <p>${d.d}</p>
+        <div class="flbl">✦ Fungsi Utama</div>
+        <ul class="flist">${d.f.map(f=>`<li>${f}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `).join('');
+}
+function badgeLabel(cat){
+  return{sos:'🖥️ Sistem Operasi',app:'📱 Aplikasi',util:'🔧 Utilitas',brain:'🧑‍💻 Brainware'}[cat];
+}
+Object.keys(cardData).forEach(renderCards);
+
+// ══════════════════════════
+// TABS
+// ══════════════════════════
+function go(cat){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('sec-'+cat).classList.add('on');
+  document.querySelector(`.ntab[data-c="${cat}"]`).classList.add('on');
+  if(cat==='quiz') initQuiz();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ══════════════════════════
+// SOAL HOTS C4–C6
+// ══════════════════════════
+const QUIZ=[
+  {
+    level:'C4 – Analisis',
+    q:'Seorang mahasiswa ingin mengubah tampilan antarmuka sistem operasi Linux menjadi mirip Windows. Hal ini HANYA mungkin dilakukan pada Linux karena...',
+    opts:['Linux tidak memiliki antarmuka grafis','Linux bersifat open source sehingga dapat dimodifikasi kode sumbernya','Windows lebih mahal dari Linux','Linux hanya berjalan di server'],
+    ans:1,
+    exp:'Linux bersifat open source — kode sumbernya tersedia bebas sehingga siapa pun dapat memodifikasi tampilan (desktop environment), kernel, dan fitur lainnya. Inilah keunggulan utama open source dibanding sistem operasi proprietary seperti Windows.'
+  },
+  {
+    level:'C5 – Evaluasi',
+    q:'Sebuah perusahaan startup teknologi harus memilih antara: (A) Menggunakan Microsoft Windows Server berbayar, atau (B) Menggunakan Ubuntu Server (Linux) gratis. Manakah pertimbangan PALING relevan dalam keputusan ini?',
+    opts:['Warna antarmuka yang lebih menarik','Biaya lisensi, dukungan teknis, kompatibilitas software bisnis, dan keahlian tim IT','Linux pasti lebih cepat dari Windows','Windows Server tidak bisa digunakan untuk server'],
+    ans:1,
+    exp:'Keputusan pemilihan OS server melibatkan banyak faktor: biaya lisensi (Windows mahal, Linux gratis), dukungan teknis (Windows ada dukungan resmi Microsoft), kompatibilitas software bisnis yang digunakan, dan apakah tim IT memiliki keahlian di platform tersebut. Tidak ada satu jawaban mutlak — semuanya bergantung konteks bisnis.'
+  },
+  {
+    level:'C4 – Analisis',
+    q:'Microsoft Word, Google Chrome, dan Spotify dikategorikan sebagai software aplikasi, BUKAN sistem operasi. Apa ciri pembeda yang paling mendasar?',
+    opts:['Software aplikasi lebih mahal dari sistem operasi','Software aplikasi dirancang untuk tugas spesifik pengguna dan berjalan DI ATAS sistem operasi, tidak mengelola hardware secara langsung','Software aplikasi hanya bisa digunakan online','Sistem operasi hanya ada satu di dunia'],
+    ans:1,
+    exp:'Perbedaan mendasar: Sistem Operasi mengelola hardware dan menyediakan platform — ia bekerja langsung dengan CPU, memori, dan perangkat I/O. Software Aplikasi berjalan DI ATAS OS untuk tujuan spesifik pengguna (menulis dokumen, browsing, mendengar musik) tanpa mengakses hardware secara langsung.'
+  },
+  {
+    level:'C6 – Sintesis',
+    q:'Jika Anda diminta merancang lingkungan belajar digital untuk lab komputer sekolah dengan anggaran terbatas, kombinasi software mana yang PALING efisien dari segi biaya namun tetap fungsional?',
+    opts:['Windows 11 + Microsoft Office 365 berbayar','Linux Ubuntu + LibreOffice + Mozilla Firefox + VLC (semua gratis/open source)','macOS + iWork Suite','Windows 10 bajakan + software bajakan lainnya'],
+    ans:1,
+    exp:'Untuk anggaran terbatas, Linux Ubuntu (gratis) + LibreOffice (pengolah dokumen gratis, kompatibel dengan format MS Office) + Firefox + VLC memberikan ekosistem lengkap tanpa biaya lisensi. Opsi D (software bajakan) ilegal dan berisiko malware. macOS memerlukan hardware Apple yang mahal.'
+  },
+  {
+    level:'C4 – Analisis',
+    q:'Antivirus dikategorikan sebagai software UTILITAS, bukan software APLIKASI biasa. Apa alasan yang paling tepat?',
+    opts:['Antivirus lebih murah dari software aplikasi biasa','Antivirus bekerja melindungi dan memelihara SISTEM itu sendiri, bukan membantu pengguna menyelesaikan tugas produktif tertentu','Antivirus hanya bisa diinstal oleh programmer','Antivirus adalah bagian dari sistem operasi'],
+    ans:1,
+    exp:'Software utilitas dirancang untuk merawat, melindungi, dan mengoptimalkan sistem komputer itu sendiri — bukan untuk produktivitas tugas spesifik pengguna. Antivirus, disk cleaner, backup software, dan defragmenter adalah contoh utilitas karena mereka menjaga kesehatan sistem, bukan menghasilkan dokumen atau konten.'
+  },
+  {
+    level:'C5 – Evaluasi',
+    q:'Seorang siswa berargumen: "Brainware tidak penting — yang penting hardware dan software bagus." Evaluasi argumen ini!',
+    opts:['Benar, hardware dan software sudah cukup','Salah total — brainware adalah komponen paling kritis karena tanpa manusia yang kompeten, hardware dan software terbaik pun tidak akan menghasilkan output yang berguna','Benar, AI sudah bisa menggantikan brainware sepenuhnya','Brainware hanya penting untuk programmer saja'],
+    ans:1,
+    exp:'Brainware adalah komponen MANUSIA yang paling menentukan keberhasilan sistem komputer. Hardware terbaik dan software tercanggih tidak akan optimal tanpa operator yang kompeten, programmer yang mengembangkan solusi, dan analis yang merancang sistem. Ibarat mobil sport yang dikemudikan oleh pengemudi tanpa SIM — potensi tidak akan terealisasi.'
+  },
+  {
+    level:'C4 – Analisis',
+    q:'Dalam hierarki brainware, System Analyst berbeda dari Programmer dalam hal...',
+    opts:['System Analyst menulis kode lebih banyak dari Programmer','System Analyst berfokus pada PERANCANGAN dan ANALISIS kebutuhan sistem, sedangkan Programmer berfokus pada IMPLEMENTASI kode','System Analyst tidak perlu mengerti teknologi','Programmer tidak berinteraksi dengan klien sama sekali'],
+    ans:1,
+    exp:'System Analyst bekerja di level konseptual dan desain — menganalisis kebutuhan bisnis, merancang arsitektur sistem, dan membuat dokumentasi spesifikasi. Programmer bekerja di level implementasi teknis — menerjemahkan spesifikasi tersebut menjadi kode yang berfungsi. Keduanya saling melengkapi dalam siklus pengembangan software.'
+  },
+  {
+    level:'C6 – Kreasi',
+    q:'Sebuah sekolah ingin membuat aplikasi absensi digital. Urutan peran brainware yang BENAR dalam proses ini adalah...',
+    opts:['End User → Programmer → System Analyst → DBA','System Analyst (analisis kebutuhan) → Programmer (kode) → DBA (kelola database) → End User (pakai aplikasi)','DBA → End User → System Analyst → Programmer','Programmer langsung coding tanpa tahap analisis'],
+    ans:1,
+    exp:'Proses pengembangan software yang benar: (1) System Analyst menganalisis kebutuhan sekolah dan merancang sistem absensi digital. (2) Programmer mengimplementasikan fitur berdasarkan spesifikasi. (3) DBA merancang dan mengelola database siswa dan kehadiran. (4) End User (guru, siswa, admin) menggunakan aplikasi jadi. Ini adalah siklus SDLC (Software Development Life Cycle) yang benar.'
+  },
+  {
+    level:'C5 – Evaluasi',
+    q:'Seorang pengguna mengunduh software gratis dari situs tidak resmi dan menonaktifkan antivirus agar proses instalasi berjalan. Evaluasi risiko dari tindakan ini!',
+    opts:['Aman saja selama software tampak bekerja normal','Sangat berisiko: software dari sumber tidak resmi sering menyembunyikan malware; menonaktifkan antivirus menghilangkan perlindungan terakhir sistem','Tidak masalah jika antivirus langsung diaktifkan kembali setelah instalasi','Risiko kecil karena antivirus sering memberikan false alarm'],
+    ans:1,
+    exp:'Ini adalah kombinasi risiko ganda yang sangat berbahaya: (1) Software dari sumber tidak resmi berpotensi mengandung malware, ransomware, keylogger, atau backdoor tersembunyi. (2) Menonaktifkan antivirus menghilangkan pertahanan terakhir. Jika malware sudah tertanam sebelum antivirus diaktifkan kembali, ia bisa bersembunyi dan merusak sistem tanpa terdeteksi.'
+  },
+  {
+    level:'C4 – Analisis',
+    q:'Mengapa sistem operasi dikategorikan sebagai "software sistem", bukan "software aplikasi"?',
+    opts:['Karena sistem operasi lebih dulu ditemukan dari software aplikasi','Karena sistem operasi berfungsi mengelola sumber daya hardware dan menyediakan PLATFORM bagi software aplikasi — bukan untuk menyelesaikan tugas spesifik pengguna','Karena sistem operasi hanya dibuat oleh perusahaan besar','Karena sistem operasi tidak bisa dilihat layarnya'],
+    ans:1,
+    exp:'Software sistem (termasuk OS) bertugas mengelola dan mengabstraksi hardware serta menyediakan layanan dasar bagi program lain. OS adalah fondasi — ia memungkinkan software aplikasi berjalan tanpa perlu berinteraksi langsung dengan hardware. Software aplikasi sebaliknya: ia berjalan di atas fondasi OS untuk menyelesaikan tugas spesifik pengguna.'
+  },
+];
+
+// ══════════════════════════
+// QUIZ ENGINE
+// ══════════════════════════
+let sName='', qIdx=0, score=0, answered=false, timerID=null, tLeft=0;
+const TMAX=15*60;
+
+function initQuiz(){
+  clearInterval(timerID);
+  document.getElementById('quizArea').innerHTML=`
+    <div class="quiz-start">
+      <div class="qs-emoji">🧠</div>
+      <div class="qs-title">Siap Uji Kemampuan?</div>
+      <p class="qs-desc">Masukkan nama Anda, lalu tekan Mulai. <strong>10 soal HOTS</strong> tentang Software & Brainware. Waktu: <strong>15 menit</strong>.</p>
+      <input class="ninput" id="nameIn" type="text" placeholder="Ketik nama lengkap Anda..." maxlength="60"/>
+      <ul class="qrules">
+        <li>10 soal pilihan ganda HOTS (C4 Analisis – C6 Sintesis)</li>
+        <li>Timer 15 menit hitung mundur otomatis</li>
+        <li>Penjelasan jawaban tampil setiap soal</li>
+        <li>Nilai, grade, dan waktu tempuh ditampilkan di akhir</li>
+      </ul>
+      <button class="btn b-or" onclick="startQ()" style="width:100%;justify-content:center;font-size:15px;">🚀 Mulai Kuis!</button>
+    </div>
+  `;
+}
+
+function startQ(){
+  const el=document.getElementById('nameIn');
+  const v=el?el.value.trim():'';
+  if(!v){el.style.borderColor='var(--pink2)';el.focus();return;}
+  sName=v;qIdx=0;score=0;answered=false;tLeft=TMAX;
+  renderQ();startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerID);
+  timerID=setInterval(()=>{
+    tLeft--;updateTimer();
+    if(tLeft<=0){clearInterval(timerID);renderScore();}
+  },1000);
+}
+
+function updateTimer(){
+  const el=document.getElementById('tdisp');
+  if(!el)return;
+  const m=Math.floor(tLeft/60),s=tLeft%60;
+  el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const b=document.getElementById('tbox');
+  if(b){tLeft<=60?b.classList.add('warn'):b.classList.remove('warn');}
+}
+
+function renderQ(){
+  if(qIdx>=QUIZ.length){clearInterval(timerID);renderScore();return;}
+  const q=QUIZ[qIdx];
+  const pct=(qIdx/QUIZ.length*100).toFixed(0);
+  const m=Math.floor(tLeft/60),s=tLeft%60;
+  document.getElementById('quizArea').innerHTML=`
+    <div class="qprow">
+      <div class="qptxt">Soal ${qIdx+1}/${QUIZ.length} · ${sName}</div>
+      <div class="tbox" id="tbox">
+        <span class="tico">⏱️</span>
+        <span id="tdisp">${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</span>
+      </div>
+    </div>
+    <div class="qbar-bg"><div class="qbar-fill" style="width:${pct}%"></div></div>
+    <div class="hots-badge">🔥 ${q.level}</div>
+    <div class="qnum-lbl">Pertanyaan ${qIdx+1}</div>
+    <div class="qtxt">${q.q}</div>
+    <div class="qopts">
+      ${q.opts.map((o,i)=>`
+        <button class="qopt" id="op${i}" onclick="pick(this,${i})">
+          <span class="oltr">${'ABCD'[i]}</span><span>${o}</span>
+        </button>`).join('')}
+    </div>
+    <div class="qfb" id="qfb"></div>
+    <button class="btn b-or" id="bNext" onclick="nxtQ()" style="display:none;">
+      ${qIdx<QUIZ.length-1?'Soal Berikutnya →':'Lihat Hasil 🎉'}
+    </button>
+  `;
+  answered=false;
+}
+
+function pick(btn,idx){
+  if(answered)return;
+  answered=true;
+  const q=QUIZ[qIdx];
+  document.querySelectorAll('.qopt').forEach(o=>o.disabled=true);
+  btn.classList.add(idx===q.ans?'correct':'wrong');
+  document.getElementById('op'+q.ans).classList.add('correct');
+  if(idx===q.ans)score++;
+  const fb=document.getElementById('qfb');
+  fb.innerHTML=`<strong>${idx===q.ans?'✅ Benar!':'❌ Kurang tepat.'}</strong> ${q.exp}`;
+  fb.classList.add('show');
+  document.getElementById('bNext').style.display='inline-flex';
+}
+
+function nxtQ(){qIdx++;answered=false;renderQ();}
+
+function renderScore(){
+  clearInterval(timerID);
+  const pct=Math.round(score/QUIZ.length*100);
+  const used=TMAX-tLeft;
+  const um=Math.floor(used/60),us=used%60;
+  let g,msg,conf;
+  if(pct>=90){g='A';msg='🌟 Luar Biasa! Pemahaman Anda sangat mendalam!';conf='🎉🏆⭐🎊🌟';}
+  else if(pct>=80){g='B';msg='👍 Sangat Baik! Hampir sempurna!';conf='🥳✨💫🎉🌟';}
+  else if(pct>=70){g='C';msg='😊 Cukup Baik! Terus asah kemampuan!';conf='📚✏️💡🔑📖';}
+  else if(pct>=60){g='D';msg='😅 Perlu lebih banyak latihan!';conf='💪📚🔄📖✏️';}
+  else{g='E';msg='📖 Yuk pelajari kembali materinya!';conf='📚🔄💡📖📝';}
+  document.getElementById('quizArea').innerHTML=`
+    <div class="score-screen">
+      <div class="confetti-r">${conf}</div>
+      <div class="sc-name">Hasil untuk: ${sName}</div>
+      <div class="sc-big">${score}/${QUIZ.length}</div>
+      <div class="sc-sub">Nilai ${pct} · Grade <strong>${g}</strong></div>
+      <div class="sc-msg">${msg}</div>
+      <div class="sc-details">
+        <div class="scd"><span>${pct}</span>Nilai (%)</div>
+        <div class="scd"><span>${g}</span>Grade</div>
+        <div class="scd"><span>${score}/${QUIZ.length}</span>Benar</div>
+        <div class="scd"><span>${um}m ${us}s</span>Waktu</div>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn b-or" onclick="initQuiz()">🔄 Ulangi Kuis</button>
+        <button class="btn b-pu" onclick="go('sos')">📖 Review Materi</button>
+      </div>
+    </div>
+  `;
+}
+
+initQuiz();
+</script>
+</body>
+</html>
